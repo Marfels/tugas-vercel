@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyDock — ruang belajar pribadi untuk mengatur tugas, jadwal, dan fokus.">
+  <title>StudyDock — Your Study Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box} :root{--bg:#0c1119;--sidebar:#101722;--panel:#141d29;--panel-2:#182331;--line:#263444;--text:#edf3f8;--muted:#8999aa;--soft:#b9c5d0;--mint:#8ce0c1;--mint-dark:#1b4b43;--violet:#b9a4ff;--orange:#ffbd82;--shadow:0 18px 50px rgba(0,0,0,.18)}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:14px}button,input,select{font:inherit}.app-shell{min-height:100vh;display:flex}.sidebar{width:252px;background:var(--sidebar);border-right:1px solid var(--line);padding:27px 18px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:800 21px Manrope,sans-serif;letter-spacing:-1px;padding:0 9px 47px}.brand-light{font-weight:500;color:var(--muted)}.brand-mark{width:25px;height:25px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(-8deg)}.brand-mark span{background:var(--mint);border-radius:3px}.brand-mark span:nth-child(2){opacity:.55}.brand-mark span:nth-child(3){opacity:.72}.workspace-label{font-size:10px;letter-spacing:1.7px;color:#637589;font-weight:700;padding:0 10px 12px}.main-nav{display:grid;gap:5px}.nav-link{height:42px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:8px;color:#9aabba;text-decoration:none;font-weight:500;transition:.2s}.nav-link:hover,.nav-link.active{background:#1b2b38;color:var(--mint)}.nav-icon{font-size:18px;width:20px;text-align:center}.nav-count{margin-left:auto;background:#263b49;color:var(--mint);border-radius:20px;padding:2px 8px;font-size:11px}.subject-label{margin-top:38px;display:flex;justify-content:space-between;align-items:center}.tiny-add{background:none;border:0;color:#91a4b5;font-size:20px;cursor:pointer}.subject-list{display:grid;gap:17px;padding:8px 10px}.subject-item{color:#a9b6c3;font-size:12px;display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%}.dot-violet{background:#b9a4ff}.dot-cyan{background:#70cfe0}.dot-orange{background:#ffbd82}.dot-green{background:#8ce0c1}.sidebar-bottom{margin-top:auto}.upgrade-card{background:linear-gradient(140deg,#1d3b3b,#1c2c3b);border:1px solid #31514f;border-radius:12px;padding:17px;margin:0 2px 18px;position:relative;overflow:hidden}.upgrade-card strong{font:700 15px/1.5 Manrope,sans-serif;display:block}.upgrade-card p{color:#9fb8b5;font-size:11px;margin:8px 0 0}.upgrade-spark{color:var(--mint);font-size:23px;margin-bottom:12px}.profile{border-top:1px solid var(--line);padding:17px 3px 0;display:flex;align-items:center;gap:10px}.avatar,.top-avatar{width:32px;height:32px;border-radius:50%;background:#284d4b;color:var(--mint);display:grid;place-items:center;font-weight:700}.profile-copy{display:grid;gap:3px}.profile-copy strong{font-size:11px}.profile-copy span{font-size:10px;color:var(--muted)}.profile-more{margin-left:auto;color:var(--muted);letter-spacing:2px}.main-content{max-width:1450px;width:100%;padding:0 48px 28px;margin:0 auto}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.breadcrumb{color:var(--muted);font-size:12px}.breadcrumb span{padding:0 9px;color:#536578}.breadcrumb strong{color:#dce5ed;font-weight:500}.topbar-right{display:flex;align-items:center;gap:17px}.date-chip{border:1px solid var(--line);padding:8px 12px;border-radius:7px;color:#aebbc8;font-size:11px;display:flex;gap:8px}.date-chip span:first-child{color:var(--mint)}.icon-button,.mobile-menu{border:1px solid var(--line);background:var(--panel);color:#b9c6d2;width:34px;height:34px;border-radius:8px;cursor:pointer}.top-avatar{width:30px;height:30px}.mobile-menu{display:none}.welcome-row{display:flex;justify-content:space-between;align-items:center;min-height:235px;padding:30px 5px 20px;overflow:hidden}.eyebrow,.section-kicker{font-size:9px;letter-spacing:1.8px;font-weight:700;color:var(--mint)}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow-line{width:22px;height:1px;background:var(--mint)}h1{font:800 clamp(39px,5vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-2.8px;margin:18px 0 12px}.heading-muted{color:#728496}.wave{font-size:31px;color:var(--mint);vertical-align:top}.welcome-copy{color:var(--muted);font-size:13px;margin:0}.welcome-art{width:230px;height:175px;position:relative;margin-right:65px}.art-orbit{position:absolute;border:1px solid #314a56;border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:215px;height:105px;top:35px;left:5px}.orbit-two{width:165px;height:145px;top:12px;left:30px;transform:rotate(48deg);border-color:#293f4d}.art-core{position:absolute;top:60px;left:91px;width:62px;height:62px;border-radius:19px;background:linear-gradient(145deg,#a4e8d0,#3f8d80);display:grid;place-items:center;color:#173b3a;font:800 28px Manrope;box-shadow:0 0 55px #68c6a544;transform:rotate(-12deg)}.art-core span{font-size:13px;position:absolute;right:10px;top:9px}.art-star{position:absolute;color:var(--mint)}.star-one{right:12px;top:23px;font-size:20px}.star-two{left:28px;bottom:20px;font-size:35px}.art-caption{position:absolute;right:-35px;bottom:4px;font-size:8px;line-height:1.6;letter-spacing:2px;color:#718b91}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:19px}.stat-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px}.stat-card{padding:17px 19px;min-height:124px}.stat-primary{background:linear-gradient(120deg,#172c32,#172630);border-color:#2c4b4b}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#a9b7c3;font-size:11px}.stat-symbol{width:25px;height:25px;border-radius:7px;background:#244b43;color:var(--mint);display:grid;place-items:center}.stat-symbol.purple{background:#302b4a;color:var(--violet)}.stat-symbol.orange{background:#47372d;color:var(--orange)}.stat-value{font:800 29px Manrope;margin:8px 0 5px;letter-spacing:-1px}.stat-value span{font-size:14px;color:#8193a3;font-weight:500;letter-spacing:0}.stat-foot{display:flex;align-items:center;gap:9px}.progress-track{height:4px;background:#2c4147;border-radius:8px;flex:1;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--mint);border-radius:8px;transition:width .3s}.stat-foot>span{font-size:10px;color:var(--mint)}.stat-note{font-size:10px;color:#7f91a1}.note-dot,.footer-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:5px}.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.9fr);gap:17px}.panel{padding:20px}.panel-heading{display:flex;justify-content:space-between;align-items:center}.section-kicker{font-size:8px;color:#8297a8;margin-bottom:6px}.panel h2{font:700 17px Manrope;margin:0;letter-spacing:-.4px}.heading-count{font:500 10px "DM Sans";color:#8195a5;background:#253443;padding:4px 7px;border-radius:12px;vertical-align:middle;margin-left:4px}.text-button{border:0;background:none;color:var(--mint);font-size:11px;cursor:pointer}.text-button span{margin-left:5px}.task-form{display:flex;gap:7px;margin:19px 0 13px}.task-form input,.task-form select{min-width:0;background:#0f1721;border:1px solid #2a3a49;border-radius:7px;color:#dce6ed;padding:10px;font-size:10px;outline:none}.task-form input{flex:1}.task-form input:focus,.task-form select:focus{border-color:#6bc5a8}.task-form select{width:128px}.task-form select option{background:#101722}.add-task-button{border:0;border-radius:7px;background:var(--mint);color:#14332f;font-weight:700;font-size:10px;padding:0 12px;cursor:pointer;white-space:nowrap}.task-list{display:grid}.task-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #253341}.task-check{width:17px;height:17px;accent-color:#7ed8b7;cursor:pointer;flex-shrink:0}.task-info{min-width:0;flex:1}.task-name{font-size:11px;color:#dce5ec;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.task-row.done .task-name{text-decoration:line-through;color:#6f8291}.task-subject{font-size:9px;color:#8295a5;margin-top:4px;display:block}.task-tag{font-size:9px;border-radius:5px;padding:4px 7px;background:#233b3b;color:#8bd9bd;white-space:nowrap}.delete-task{background:none;border:0;color:#64798a;cursor:pointer;font-size:16px;padding:3px 5px}.delete-task:hover{color:#ff9a9a}.empty-state{text-align:center;padding:30px 10px;color:var(--muted)}.empty-icon{font-size:26px;color:var(--mint);margin-bottom:8px}.empty-state strong,.empty-state span{display:block}.empty-state strong{color:#dce6ed;font-size:12px}.empty-state span{font-size:10px;margin-top:5px}.panel-footer{border-top:1px solid #253341;margin-top:13px;padding-top:12px;display:flex;justify-content:space-between;color:#748797;font-size:9px}.panel-footer>span:last-child{color:#a7b7c3}.right-column{display:grid;gap:15px;align-content:start}.focus-panel{padding:19px 18px}.live-pill{font-size:8px;letter-spacing:1px;color:var(--mint);background:#1d3a37;padding:6px 8px;border-radius:20px}.live-pill i{display:inline-block;width:5px;height:5px;background:var(--mint);border-radius:50%;margin-right:4px}.timer-wrap{height:185px;position:relative;display:grid;place-items:center;margin:8px 0 2px}.timer-ring{width:168px;height:168px;transform:rotate(-90deg)}.ring-bg,.ring-progress{fill:none;stroke-width:4}.ring-bg{stroke:#2a3947}.ring-progress{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:490.1;stroke-dashoffset:0;transition:stroke-dashoffset .3s}.timer-center{position:absolute;text-align:center}.timer-mode{font-size:8px;letter-spacing:1.8px;color:#8fa4b1}.timer-value{font:700 34px Manrope;letter-spacing:-1.5px;margin:5px 0}.timer-sub{font-size:9px;color:#7c8f9f}.timer-modes{display:flex;justify-content:center;gap:5px}.mode-button{background:transparent;border:1px solid #2a3947;color:#899baa;border-radius:5px;padding:6px 9px;font-size:9px;cursor:pointer}.mode-button.selected{background:#24423e;border-color:#38675a;color:var(--mint)}.timer-actions{display:flex;gap:7px;margin-top:12px}.timer-start{flex:1;background:var(--mint);border:0;color:#173630;border-radius:7px;padding:10px;font-size:10px;font-weight:700;cursor:pointer}.timer-start span{margin-left:8px}.timer-reset{width:38px;background:#202d3a;border:1px solid #304151;color:#b5c4ce;border-radius:7px;font-size:18px;cursor:pointer}.quote-card{min-height:130px;background:#202b3a;border:1px solid #344251;border-radius:11px;padding:17px 19px;position:relative;overflow:hidden}.quote-mark{font:700 38px Georgia;color:var(--mint);height:28px}.quote-card p{font:600 13px/1.5 Manrope;max-width:240px;margin:7px 0}.quote-card>span{font-size:9px;color:#91a2b1}.quote-decoration{position:absolute;right:17px;bottom:12px;color:#47665f;font-size:39px}.schedule-panel{margin-top:17px}.schedule-caption{color:#8193a2;font-size:10px}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:17px}.day-card{background:#101924;border:1px solid #263746;border-radius:8px;text-align:center;padding:11px 4px}.day-card .day-name{display:block;color:#8295a4;font-size:9px}.day-card .day-number{display:grid;place-items:center;margin:8px auto;width:27px;height:27px;border-radius:50%;font-size:11px;color:#d5e0e8}.day-card.today{background:#1b3836;border-color:#3b6259}.day-card.today .day-name,.day-card.today .day-number{color:var(--mint)}.day-card.today .day-number{background:#28564b;font-weight:700}.day-dot{width:4px;height:4px;border-radius:50%;background:#75cbb0;display:block;margin:7px auto 0;opacity:.75}.page-footer{display:flex;justify-content:space-between;padding:23px 3px 0;color:#617487;font-size:9px}.page-footer b{color:var(--mint);margin-left:4px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#d5f6e8;color:#163b32;padding:10px 16px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}body.light{--bg:#edf2f4;--sidebar:#f8fbfc;--panel:#fff;--panel-2:#f4f8f8;--line:#dce5e8;--text:#1a2a34;--muted:#71818c;--soft:#4b606d}body.light .nav-link{color:#607481}body.light .nav-link.active,body.light .nav-link:hover{background:#e2f2ed;color:#24745f}body.light .breadcrumb strong,body.light .task-name{color:#233744}body.light .task-form input,body.light .task-form select,body.light .day-card{background:#f5f8f9;color:#263c49;border-color:#dce5e8}body.light .task-row{border-color:#e4ebed}body.light .quote-card{background:#e3eeeb;border-color:#d2e2dd}body.light .quote-card p{color:#263d3a}body.light .panel-footer{border-color:#e2eaec}body.light .timer-reset{background:#eef3f4;color:#425966;border-color:#dce5e8}body.light .ring-bg{stroke:#dce7e7}body.light .day-card .day-number{color:#314a56}body.light .day-card.today .day-number{background:#d8f1e7;color:#26745d}
+@media(max-width:1050px){.main-content{padding:0 28px 25px}.sidebar{width:220px}.welcome-art{margin-right:30px}.content-grid{grid-template-columns:minmax(0,1.3fr) minmax(270px,.9fr)}}
+@media(max-width:800px){.sidebar{position:fixed;z-index:8;left:-260px;top:0;bottom:0;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main-content{padding:0 20px 22px}.mobile-menu{display:block;margin-right:12px}.topbar{justify-content:flex-start}.breadcrumb{flex:1}.topbar-right{gap:8px}.welcome-row{min-height:205px}.welcome-art{transform:scale(.8);transform-origin:right center;margin-right:0;width:180px}.content-grid{grid-template-columns:1fr}.right-column{grid-template-columns:1fr 1fr}.focus-panel{grid-row:span 2}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-value{font-size:24px}}
+@media(max-width:560px){.main-content{padding:0 14px 18px}.topbar{height:62px}.date-chip{display:none}.welcome-row{min-height:190px;padding:25px 2px}.welcome-art{position:absolute;right:4px;opacity:.42;transform:scale(.68);pointer-events:none}.welcome-row>div:first-child{position:relative;z-index:1}h1{font-size:43px}.welcome-copy{max-width:260px;line-height:1.6}.stats-grid{grid-template-columns:1fr 1fr}.stat-card:last-child{grid-column:span 2;min-height:100px}.content-grid{gap:12px}.panel{padding:16px}.task-form{flex-wrap:wrap}.task-form input{flex-basis:100%}.task-form select{flex:1}.right-column{grid-template-columns:1fr}.focus-panel{grid-row:auto}.quote-card{min-height:115px}.schedule-caption{display:none}.week-strip{gap:4px}.day-card{padding:9px 1px}.day-card .day-number{width:24px;height:24px}.page-footer{font-size:8px}.panel-footer{font-size:8px}}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyDock home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>study<span class="brand-light">dock</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">☷</span> My tasks <span class="nav-count" id="navTaskCount">0</span></a>
+        <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span> Schedule</a>
+        <a class="nav-link" href="#focus"><span class="nav-icon">◷</span> Focus room</a>
+      </nav>
+
+      <div class="workspace-label subject-label">MY SUBJECTS <button class="tiny-add" id="addSubjectBtn" title="Tambah mata kuliah">+</button></div>
+      <div class="subject-list" id="subjectList">
+        <div class="subject-item"><i class="dot dot-violet"></i> Machine Learning</div>
+        <div class="subject-item"><i class="dot dot-cyan"></i> Pemrograman Web</div>
+        <div class="subject-item"><i class="dot dot-orange"></i> Sistem Operasi</div>
+        <div class="subject-item"><i class="dot dot-green"></i> Pengolahan Citra</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-spark">✦</div>
+          <strong>Small steps,<br>big progress.</strong>
+          <p>Keep showing up for yourself.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">M</div>
+          <div class="profile-copy"><strong>My workspace</strong><span>Personal account</span></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right">
+          <div class="date-chip"><span>◷</span><span id="todayLabel">Today</span></div>
+          <button class="icon-button" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">◐</button>
+          <div class="top-avatar">M</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL STUDY SPACE</div>
+          <h1>Make today<br><span class="heading-muted">count.</span> <span class="wave">✳</span></h1>
+          <p class="welcome-copy">Satu langkah kecil hari ini membawa kamu lebih dekat ke tujuan.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-core">S<span>✦</span></div>
+          <div class="art-star star-one">✳</div><div class="art-star star-two">·</div>
+          <div class="art-caption">LEARN<br>AT YOUR PACE</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan belajar">
+        <article class="stat-card stat-primary">
+          <div class="stat-top"><span>Tasks completed</span><span class="stat-symbol">✓</span></div>
+          <div class="stat-value" id="completedStat">0<span>/0</span></div>
+          <div class="stat-foot"><div class="progress-track"><div class="progress-fill" id="completionBar"></div></div><span id="completionPercent">0%</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Focus sessions</span><span class="stat-symbol purple">◷</span></div>
+          <div class="stat-value" id="sessionsStat">0</div>
+          <div class="stat-note"><span class="note-dot"></span> Sessions completed this visit</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Study streak</span><span class="stat-symbol orange">✳</span></div>
+          <div class="stat-value">3<span> days</span></div>
+          <div class="stat-note">Consistency beats intensity.</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel tasks-panel" id="tasks">
+          <div class="panel-heading">
+            <div><div class="section-kicker">STAY ON TRACK</div><h2>Today's tasks <span class="heading-count" id="taskHeadingCount">0</span></h2></div>
+            <button class="text-button" id="viewAllTasks">View all <span>↗</span></button>
+          </div>
+          <form class="task-form" id="taskForm">
+            <input id="taskInput" type="text" maxlength="90" placeholder="Add a task for today..." aria-label="Nama tugas" required>
+            <select id="taskSubject" aria-label="Mata kuliah">
+              <option>Machine Learning</option><option>Pemrograman Web</option><option>Sistem Operasi</option><option>Pengolahan Citra</option>
+            </select>
+            <button type="submit" class="add-task-button">＋ Add task</button>
+          </form>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyTasks" hidden>
+            <div class="empty-icon">✧</div><strong>Nothing on your list yet</strong><span>Add a task above and make it happen.</span>
+          </div>
+          <div class="panel-footer"><span><i class="footer-dot"></i> Your progress is saved on this device</span><span id="remainingLabel">0 remaining</span></div>
+        </div>
+
+        <div class="right-column">
+          <section class="panel focus-panel" id="focus">
+            <div class="panel-heading">
+              <div><div class="section-kicker">DEEP WORK</div><h2>Focus room</h2></div>
+              <span class="live-pill"><i></i> READY</span>
+            </div>
+            <div class="timer-wrap">
+              <svg class="timer-ring" viewBox="0 0 180 180" aria-label="Timer focus">
+                <circle class="ring-bg" cx="90" cy="90" r="78"></circle>
+                <circle class="ring-progress" id="timerProgress" cx="90" cy="90" r="78"></circle>
+              </svg>
+              <div class="timer-center"><div class="timer-mode" id="timerMode">FOCUS TIME</div><div class="timer-value" id="timerDisplay">25:00</div><div class="timer-sub">Stay in the zone</div></div>
+            </div>
+            <div class="timer-modes"><button class="mode-button selected" data-minutes="25" data-mode="FOCUS">Focus</button><button class="mode-button" data-minutes="5" data-mode="SHORT BREAK">Short break</button><button class="mode-button" data-minutes="15" data-mode="LONG BREAK">Long break</button></div>
+            <div class="timer-actions"><button class="timer-start" id="timerStart">Start focus <span>→</span></button><button class="timer-reset" id="timerReset" aria-label="Reset timer">↺</button></div>
+          </section>
+
+          <section class="quote-card">
+            <div class="quote-mark">“</div>
+            <p>It always seems impossible until it's done.</p>
+            <span>— Nelson Mandela</span>
+            <div class="quote-decoration">✳</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel schedule-panel" id="schedule">
+        <div class="panel-heading">
+          <div><div class="section-kicker">PLAN AHEAD</div><h2>Weekly rhythm</h2></div>
+          <span class="schedule-caption">A little progress every day.</span>
+        </div>
+        <div class="week-strip" id="weekStrip"></div>
+      </section>
+
+      <footer class="page-footer"><span>© 2026 StudyDock</span><span>Designed for curious minds <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const STORAGE_KEY = "studydock_tasks_v1";
+const SUBJECT_KEY = "studydock_subjects_v1";
+const $ = (id) => document.getElementById(id);
+
+const defaultTasks = [
+  { id: 1, title: "Review materi supervised learning", subject: "Machine Learning", done: false },
+  { id: 2, title: "Menyelesaikan layout halaman utama", subject: "Pemrograman Web", done: true },
+  { id: 3, title: "Membaca catatan manajemen proses", subject: "Sistem Operasi", done: false }
+];
+
+let tasks = loadTasks();
+let subjects = loadSubjects();
+let sessions = 0;
+let timerDuration = 25 * 60;
+let remainingSeconds = timerDuration;
+let timerInterval = null;
+let timerRunning = false;
+let toastTimeout;
+
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : defaultTasks;
+  } catch { return defaultTasks; }
+}
+function loadSubjects() {
+  try {
+    const saved = localStorage.getItem(SUBJECT_KEY);
+    return saved ? JSON.parse(saved) : ["Machine Learning", "Pemrograman Web", "Sistem Operasi", "Pengolahan Citra"];
+  } catch { return ["Machine Learning", "Pemrograman Web", "Sistem Operasi", "Pengolahan Citra"]; }
+}
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  localStorage.setItem(SUBJECT_KEY, JSON.stringify(subjects));
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+}
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove("show"), 2300);
+}
+function renderTasks() {
+  const list = $("taskList");
+  const done = tasks.filter(task => task.done).length;
+  const total = tasks.length;
+  const percent = total ? Math.round(done / total * 100) : 0;
+  $("completedStat").innerHTML = `${done}<span>/${total}</span>`;
+  $("completionPercent").textContent = `${percent}%`;
+  $("completionBar").style.width = `${percent}%`;
+  $("navTaskCount").textContent = tasks.filter(task => !task.done).length;
+  $("taskHeadingCount").textContent = total;
+  $("remainingLabel").textContent = `${total - done} remaining`;
+  $("emptyTasks").hidden = total !== 0;
+  list.innerHTML = tasks.map(task => `
+    <div class="task-row ${task.done ? "done" : ""}" data-id="${task.id}">
+      <input class="task-check" type="checkbox" aria-label="Tandai tugas selesai" ${task.done ? "checked" : ""}>
+      <div class="task-info">
+        <span class="task-name">${escapeHTML(task.title)}</span>
+        <span class="task-subject">${escapeHTML(task.subject)}</span>
+      </div>
+      <span class="task-tag">${task.done ? "Completed" : "In progress"}</span>
+      <button class="delete-task" type="button" aria-label="Hapus tugas" title="Hapus tugas">×</button>
+    </div>`).join("");
+}
+function renderSubjects() {
+  $("subjectList").innerHTML = subjects.map((subject, index) => `
+    <div class="subject-item"><i class="dot ${["dot-violet","dot-cyan","dot-orange","dot-green"][index % 4]}"></i>${escapeHTML(subject)}</div>
+  `).join("");
+  $("taskSubject").innerHTML = subjects.map(subject => `<option>${escapeHTML(subject)}</option>`).join("");
+}
+$("taskForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const title = $("taskInput").value.trim();
+  if (!title) return;
+  tasks.unshift({ id: Date.now(), title, subject: $("taskSubject").value, done: false });
+  save(); renderTasks(); $("taskInput").value = "";
+  showToast("Task added to your list.");
+});
+$("taskList").addEventListener("change", event => {
+  if (!event.target.classList.contains("task-check")) return;
+  const row = event.target.closest(".task-row");
+  const task = tasks.find(item => item.id === Number(row.dataset.id));
+  if (task) {
+    task.done = event.target.checked;
+    save(); renderTasks();
+    showToast(task.done ? "Nice work. One step forward!" : "Task moved back to in progress.");
+  }
+});
+$("taskList").addEventListener("click", event => {
+  if (!event.target.classList.contains("delete-task")) return;
+  const row = event.target.closest(".task-row");
+  tasks = tasks.filter(task => task.id !== Number(row.dataset.id));
+  save(); renderTasks(); showToast("Task removed.");
+});
+$("addSubjectBtn").addEventListener("click", () => {
+  const name = prompt("Nama mata kuliah baru:");
+  if (!name || !name.trim()) return;
+  const clean = name.trim();
+  if (subjects.some(item => item.toLowerCase() === clean.toLowerCase())) {
+    showToast("Subject already exists."); return;
+  }
+  subjects.push(clean); save(); renderSubjects(); showToast("Subject added.");
+});
+$("viewAllTasks").addEventListener("click", () => $("taskInput").focus());
+
+function setTimer(minutes, mode) {
+  pauseTimer();
+  timerDuration = minutes * 60;
+  remainingSeconds = timerDuration;
+  $("timerMode").textContent = mode;
+  updateTimerDisplay();
+  document.querySelectorAll(".mode-button").forEach(button => button.classList.toggle("selected", Number(button.dataset.minutes) === minutes));
+}
+function updateTimerDisplay() {
+  const min = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
+  const sec = (remainingSeconds % 60).toString().padStart(2, "0");
+  $("timerDisplay").textContent = `${min}:${sec}`;
+  const circumference = 2 * Math.PI * 78;
+  const progress = timerDuration ? (timerDuration - remainingSeconds) / timerDuration : 0;
+  $("timerProgress").style.strokeDasharray = circumference;
+  $("timerProgress").style.strokeDashoffset = circumference * progress;
+}
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+  $("timerStart").innerHTML = 'Start focus <span>→</span>';
+}
+function startTimer() {
+  if (timerRunning) { pauseTimer(); return; }
+  if (remainingSeconds <= 0) remainingSeconds = timerDuration;
+  timerRunning = true;
+  $("timerStart").textContent = "Pause timer";
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    updateTimerDisplay();
+    if (remainingSeconds <= 0) {
+      pauseTimer();
+      if ($("timerMode").textContent === "FOCUS TIME") {
+        sessions++;
+        $("sessionsStat").textContent = sessions;
+        showToast("Focus session complete. Take a short break!");
+      } else showToast("Break complete. Ready for another round?");
+    }
+  }, 1000);
+}
+$("timerStart").addEventListener("click", startTimer);
+$("timerReset").addEventListener("click", () => {
+  pauseTimer(); remainingSeconds = timerDuration; updateTimerDisplay(); showToast("Timer reset.");
+});
+document.querySelectorAll(".mode-button").forEach(button => button.addEventListener("click", () => setTimer(Number(button.dataset.minutes), button.dataset.mode)));
+$("themeToggle").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("studydock_theme", document.body.classList.contains("light") ? "light" : "dark");
+});
+if (localStorage.getItem("studydock_theme") === "light") document.body.classList.add("light");
+
+$("mobileMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", () => {
+  document.querySelectorAll(".nav-link").forEach(item => item.classList.remove("active"));
+  link.classList.add("active");
+  $("sidebar").classList.remove("open");
+}));
+
+function renderWeek() {
+  const now = new Date();
+  const start = new Date(now);
+  start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const names = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+  $("weekStrip").innerHTML = names.map((name, index) => {
+    const day = new Date(start); day.setDate(start.getDate() + index);
+    const isToday = day.toDateString() === now.toDateString();
+    return `<div class="day-card ${isToday ? "today" : ""}"><span class="day-name">${name}</span><span class="day-number">${day.getDate()}</span><i class="day-dot" style="visibility:${index === 0 || index === 2 || index === 4 ? "visible" : "hidden"}"></i></div>`;
+  }).join("");
+  const previousWeek = new Date(now);
+  previousWeek.setDate(now.getDate() - 7);
+  $("todayLabel").textContent = previousWeek.toLocaleDateString("id-ID", { weekday:"short", day:"numeric", month:"short" });
+}
+
+renderSubjects();
+renderTasks();
+renderWeek();
+updateTimerDisplay();
+
+  </script>
+</body>
+</html>
